@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXE STORE RD | Belleza & Lujo</title>
+<style>
+:root{--ink:#171512;--gold:#c6a76a;--cream:#f7f3ec;--muted:#77716a;--line:#e7dfd3;--green:#286847}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.topbar{background:#171512;color:#fff;text-align:center;padding:9px;font-size:12px;letter-spacing:1.3px}
+.header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.head-inner{max-width:1250px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-size:26px;letter-spacing:2px;font-weight:bold}.brand span{color:var(--gold)}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:transparent;padding:10px 12px;border-radius:5px}nav button:hover{background:var(--cream)}
+.hero{background:linear-gradient(120deg,#1b1916,#383026);color:#fff;padding:60px 22px}
+.hero-inner{max-width:1200px;margin:auto}.eyebrow{color:#a8884d;text-transform:uppercase;letter-spacing:3px;font-size:12px}.hero .eyebrow{color:#dfc48d}
+.hero h1{font-family:Georgia,serif;font-size:clamp(38px,5vw,64px);font-weight:normal;line-height:1.06;margin:16px 0}.hero p{color:#ddd4c6;max-width:570px;line-height:1.7}
+.btn{background:var(--gold);color:#171512;padding:12px 18px;border-radius:4px;font-weight:bold}.btn.dark{background:#171512;color:#fff}.btn.outline{background:transparent;border:1px solid var(--line)}.btn.danger{background:#a63232;color:#fff}.btn.small{padding:6px 9px;font-size:12px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.section{max-width:1250px;margin:auto;padding:34px 22px}.section h2{font-family:Georgia,serif;font-size:30px;font-weight:normal;margin:6px 0}
+.muted{color:var(--muted);font-size:14px}.head-row{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.toolbar input,.toolbar select,.field input,.field select,.field textarea{border:1px solid var(--line);background:#fff;padding:11px 12px;border-radius:4px;min-width:0}.toolbar input{flex:1;min-width:180px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tabs button{padding:9px 14px;border:1px solid var(--line);background:#fff;border-radius:30px}.tabs button.active{background:#171512;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.product{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.pv{height:180px;position:relative;background:linear-gradient(145deg,#eee6d8,#fbf8f2);display:flex;align-items:center;justify-content:center}
+.pv img{width:100%;height:100%;object-fit:cover}.ph{text-align:center;padding:14px;color:#8d754b}.ph b{display:block;font-family:Georgia,serif;font-size:17px;letter-spacing:1px;text-transform:uppercase}.ph small{font-size:11px;color:var(--muted)}
+.tag{position:absolute;top:8px;left:8px;font-size:10px;text-transform:uppercase;letter-spacing:1px;background:#fff;padding:5px 7px;border-radius:3px}
+.pb{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}.pbrand{font-size:10px;letter-spacing:1.6px;color:#8d754b;text-transform:uppercase}.product h3{font-size:15px;margin:0;line-height:1.35}.pd{font-size:12px;color:var(--muted);line-height:1.4}
+.price{font-size:18px;font-weight:bold}.stock{font-size:11px;color:var(--green)}.stock.low{color:#a65b22}.stock.out{color:#a63232}
+.product select{padding:9px;border:1px solid var(--line);border-radius:3px;width:100%;background:#fff}.product .btn{width:100%;margin-top:auto}
+.empty{padding:40px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);grid-column:1/-1}
+.banners{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.banners div{padding:26px;background:#e9dfd0}.banners h3{font-family:Georgia,serif;font-size:24px;font-weight:normal;margin:7px 0}
+.footer{background:#171512;color:#e9e2d7;padding:30px 22px;margin-top:20px}.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer p{font-size:12px;color:#bcb3a5;line-height:1.6}
+.overlay{position:fixed;inset:0;background:#0008;z-index:20;display:none;justify-content:flex-end}.overlay.show{display:flex}
+.drawer{width:min(480px,100%);height:100%;background:var(--cream);padding:22px;overflow:auto}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.drawer-head h2{font-family:Georgia,serif;font-weight:normal}.close{background:transparent;font-size:28px}
+.ci{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.ci small{display:block;color:var(--muted);margin-top:4px}.qty{display:flex;gap:6px;align-items:center;margin-top:8px}.qty button{padding:4px 10px;background:#fff;border:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;padding:16px 0;font-weight:bold;font-size:18px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label{font-size:12px;font-weight:bold}.field input,.field select,.field textarea{width:100%}
+.admin-login{max-width:440px;background:#fff;border:1px solid var(--line);padding:25px;margin:20px auto}
+.alayout{display:grid;grid-template-columns:200px 1fr;gap:20px}.anav{background:#fff;padding:10px;border:1px solid var(--line);height:max-content}.anav button{display:block;width:100%;text-align:left;background:transparent;padding:12px;border-radius:4px}.anav button.active,.anav button:hover{background:var(--cream)}
+.acontent{background:#fff;border:1px solid var(--line);padding:22px;min-width:0}.acontent h2{font-family:Georgia,serif;font-weight:normal;margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{border:1px solid var(--line);padding:14px;background:#fcfaf7}.stat small{color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:6px}
+.tw{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#f8f5ef}
+.thumb{width:40px;height:40px;object-fit:cover;border-radius:4px;background:#eee6d8;vertical-align:middle}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .wide{grid-column:1/-1}.fg .field{margin:0}
+.notice{font-size:12px;color:var(--muted);line-height:1.6;background:#f8f5ef;padding:12px;margin:12px 0}.hidden{display:none!important}
+.prev{width:110px;height:110px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;background:#faf7f1;font-size:11px;color:var(--muted);text-align:center}.prev img{width:100%;height:100%;object-fit:cover}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:50;background:#171512;color:#fff;padding:12px 18px;border-radius:5px;display:none;max-width:90%;text-align:center}.toast.show{display:block}
+.pill{border:1px solid var(--line);padding:5px 10px;border-radius:30px;font-size:11px;background:#fff}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.alayout{grid-template-columns:1fr}.anav{display:flex;flex-wrap:wrap}.anav button{width:auto}}
+@media(max-width:620px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.pv{height:140px}.pb{padding:10px}.product h3{font-size:13px}.banners,.fg{grid-template-columns:1fr}.fg .wide{grid-column:auto}.stats{grid-template-columns:1fr 1fr}.section{padding:26px 14px}nav button{font-size:12px;padding:9px 7px}.acontent{padding:14px}}
+</style>
+</head>
+<body>
+<div class="topbar">BELLEZA, FRAGANCIAS Y RELOJERÍA · COMPRA EN RD$</div>
+<header class="header"><div class="head-inner">
+  <div class="brand">LUXE <span>STORE</span> RD</div>
+  <nav>
+    <button onclick="goHome()">Inicio</button><button onclick="browse('Mujeres')">Mujeres</button><button onclick="browse('Hombres')">Hombres</button><button onclick="browse('Ofertas')">Ofertas</button>
+    <button onclick="openCart()">🛍 Carrito (<span id="cartCount">0</span>)</button><button onclick="openAdmin()">Administrador</button>
+  </nav>
+</div></header>
+
+<section class="hero" id="hero"><div class="hero-inner">
+  <div class="eyebrow">El lujo está en los detalles</div><h1>Tu estilo.<br>Tu esencia.</h1>
+  <p>Descubre maquillaje, perfumes y relojes de marcas reconocidas. Encuentra tu próximo favorito en LUXE STORE RD.</p>
+  <button class="btn" onclick="browse('Todo')">EXPLORAR CATÁLOGO →</button>
+</div></section>
+
+<section class="section" id="featured">
+  <div class="eyebrow">Selección especial</div><h2>Compra por categoría</h2>
+  <div class="banners">
+    <div><span class="eyebrow">01 / Beauty</span><h3>Maquillaje & perfumes</h3><p class="muted">Tonos, acabados y fragancias para ella.</p><button class="btn dark" onclick="browse('Mujeres')">Explorar mujeres</button></div>
+    <div><span class="eyebrow">02 / Style</span><h3>Perfumes & relojes</h3><p class="muted">Fragancias y relojería para él.</p><button class="btn dark" onclick="browse('Hombres')">Explorar hombres</button></div>
+  </div>
+</section>
+
+<section class="section" id="catalog">
+  <div class="head-row"><div><div class="eyebrow">El catálogo</div><h2 id="catTitle">Productos destacados</h2><div class="muted">Precios orientativos en RD$ · Selecciona la variante antes de añadir al carrito.</div></div><span class="pill" id="resCount">0 productos</span></div>
+  <div class="tabs" id="tabs">
+    <button data-cat="Todo" class="active" onclick="setCategory('Todo')">Todos</button><button data-cat="Maquillaje" onclick="setCategory('Maquillaje')">Maquillaje</button><button data-cat="Perfumes mujer" onclick="setCategory('Perfumes mujer')">Perfumes mujer</button><button data-cat="Perfumes hombre" onclick="setCategory('Perfumes hombre')">Perfumes hombre</button><button data-cat="Relojes" onclick="setCategory('Relojes')">Relojes</button>
+  </div>
+  <div class="toolbar">
+    <input id="search" placeholder="Buscar producto o marca..." oninput="renderProducts()">
+    <select id="brandFilter" onchange="renderProducts()"><option value="">Todas las marcas</option></select>
+    <select id="priceSort" onchange="renderProducts()"><option value="">Ordenar por</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select>
+    <select id="availFilter" onchange="renderProducts()"><option value="">Todo el inventario</option><option value="a">Disponible</option><option value="o">Agotado</option></select>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<section class="section" id="adminSection" style="display:none">
+  <div class="head-row"><div><div class="eyebrow">Gestión de la tienda</div><h2>Panel de administrador</h2></div><button class="btn outline" onclick="adminLogout()">Cerrar sesión</button></div>
+  <div id="adminLogin" class="admin-login"><h2>Acceso administrativo</h2>
+    <div class="field"><label>Contraseña</label><input type="password" id="adminPassword" placeholder="Contraseña" onkeydown="if(event.key==='Enter')adminLogin()"></div>
+    <button class="btn dark" onclick="adminLogin()">Entrar al panel</button>
+    <p class="notice">Demo: <strong>admin123</strong>. Esta contraseña vive en el archivo y no es seguridad real; para una tienda en producción necesitas un backend con autenticación.</p></div>
+  <div id="adminDash" class="alayout hidden">
+    <aside class="anav"><button class="active" onclick="adminTab('inventory',this)">📦 Inventario</button><button onclick="newProduct(this)">＋ Añadir producto</button><button onclick="adminTab('orders',this)">🧾 Pedidos</button><button onclick="adminTab('settings',this)">⚙ Ajustes</button></aside>
+    <div class="acontent">
+      <div id="a-inventory"><h2>Inventario</h2><div class="stats" id="stats"></div>
+        <div class="toolbar"><input id="aSearch" placeholder="Buscar en inventario..." oninput="renderAdminInventory()"><select id="aCat" onchange="renderAdminInventory()"><option value="">Todas las categorías</option><option>Maquillaje</option><option>Perfumes mujer</option><option>Perfumes hombre</option><option>Relojes</option></select></div>
+        <div class="tw"><table><thead><tr><th>Foto</th><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead><tbody id="invRows"></tbody></table></div></div>
+      <div id="a-add" class="hidden"><h2 id="formTitle">Añadir producto</h2>
+        <form id="pForm" onsubmit="saveProduct(event)"><input type="hidden" id="editId"><div class="fg">
+          <div class="field"><label>Nombre *</label><input id="pName" required></div><div class="field"><label>Marca *</label><input id="pBrand" required></div>
+          <div class="field"><label>Categoría *</label><select id="pCat"><option>Maquillaje</option><option>Perfumes mujer</option><option>Perfumes hombre</option><option>Relojes</option></select></div><div class="field"><label>Precio base (RD$) *</label><input id="pPrice" type="number" min="0" step="1" required></div>
+          <div class="field"><label>Stock *</label><input id="pStock" type="number" min="0" step="1" required></div><div class="field wide"><label>Variantes y precios (separados por coma)</label><input id="pVariants" placeholder="50 ml=9500, 100 ml=13500"><div class="muted">Escribe <b>opción=precio</b>. Si una opción no lleva =precio, usa el precio base. Ej. tonos: <i>Ruby Woo, Mehr</i>.</div></div>
+          <div class="field wide"><label>Descripción</label><textarea id="pDesc" rows="3"></textarea></div>
+          <div class="field wide"><label>Foto del producto</label>
+            <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="prev" id="prev">Sin foto</div>
+              <div><input type="file" id="pFile" accept="image/*" onchange="onFile(this)"><div class="muted" style="margin-top:6px">Desde galería o cámara. Se reduce de tamaño automáticamente.</div><button type="button" class="btn outline small" style="margin-top:8px" onclick="setImg('')">Quitar foto</button></div></div></div>
+          <div class="field wide"><label>…o pega una URL de imagen</label><input id="pImgUrl" placeholder="https://..." oninput="setImg(this.value.trim())"></div>
+          <div class="field"><label>Destacado</label><select id="pFeat"><option value="no">No</option><option value="yes">Sí</option></select></div><div class="field"><label>En oferta</label><select id="pSale"><option value="no">No</option><option value="yes">Sí</option></select></div>
+        </div><div style="display:flex;gap:10px;margin-top:18px"><button class="btn dark" type="submit">Guardar producto</button><button class="btn outline" type="button" onclick="adminTab('inventory',document.querySelector('.anav button'))">Cancelar</button></div></form></div>
+      <div id="a-orders" class="hidden"><h2>Pedidos de este navegador</h2><p class="notice">Los pedidos se guardan localmente. Para verlos desde otros dispositivos hace falta un backend.</p>
+        <div class="tw"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Detalle</th><th>Total</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="orderRows"></tbody></table></div></div>
+      <div id="a-settings" class="hidden"><h2>Ajustes</h2><div class="field"><label>WhatsApp de la tienda (código de país, solo números)</label><input id="waNumber" placeholder="18095551234"></div>
+        <button class="btn dark" onclick="saveSettings()">Guardar ajustes</button>
+        <div class="notice">Inventario, pedidos y ajustes se guardan en el almacenamiento local de este navegador. No se sincronizan con otros dispositivos.</div>
+        <button class="btn danger" onclick="resetInventory()">Restaurar catálogo original</button></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="footer-inner"><div><div class="brand">LUXE <span>STORE</span> RD</div><p>Una selección de belleza, fragancias y relojería.<br>Precios en pesos dominicanos (RD$).</p></div><div><strong>Atención al cliente</strong><p>Consulta disponibilidad y detalles antes de comprar.<br>Los precios de demostración son estimados.</p></div><div><strong>Información</strong><p>Política de entrega · Cambios y devoluciones<br>Autenticidad y disponibilidad de productos</p></div></div></footer>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="drawer">
+  <div class="drawer-head"><h2>Tu carrito</h2><button class="close" onclick="closeCart()">×</button></div>
+  <div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">RD$ 0</span></div>
+  <h3>Datos del pedido</h3>
+  <form id="coForm" onsubmit="checkout(event)">
+    <div class="field"><label>Nombre completo *</label><input id="cName" required></div>
+    <div class="field"><label>Teléfono *</label><input id="cPhone" type="tel" required></div>
+    <div class="field"><label>Provincia / municipio *</label><input id="cCity" required></div>
+    <div class="field"><label>Dirección de entrega *</label><textarea id="cAddr" rows="2" required></textarea></div>
+    <div class="field"><label>Método de pago</label><select id="cPay"><option>Transferencia bancaria (coordinar)</option><option>Pago contra entrega (confirmar disponibilidad)</option><option>Otro método (coordinar)</option></select></div>
+    <div class="field"><label>Notas (opcional)</label><textarea id="cNotes" rows="2"></textarea></div>
+    <button class="btn dark" style="width:100%" type="submit">Confirmar pedido por WhatsApp</button>
+    <p class="notice">El pedido se guarda en esta demo y se abre WhatsApp si hay un número configurado. No se procesa ningún pago automáticamente.</p>
+  </form>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// [marca, nombre, categoría, precio, stock, variantes, descripción, destacado, oferta]
+const R=[
+["MAC","Ruby Woo - Labial Retro Matte","Maquillaje",1650,12,"Ruby Woo=1650, Velvet Teddy=1750, Mehr=1850","Labial icónico en acabado mate.",1,0],
+["MAC","Studio Fix Fluid Foundation","Maquillaje",2950,8,"NC25=2950, NC30=3050, NC35=3150, NW20=2850","Base de maquillaje; tonos de muestra.",1,0],
+["Rare Beauty","Soft Pinch Liquid Blush","Maquillaje",2450,9,"Hope=2450, Happy=2550, Joy=2450, Encourage=2650","Rubor líquido en distintos tonos.",1,0],
+["Rare Beauty","Positive Light Highlighter","Maquillaje",2350,6,"Exhilarate=2350, Enlighten=2450, Mesmerize=2550","Iluminador líquido.",0,0],
+["Rhode","Peptide Lip Treatment","Maquillaje",2200,10,"Unscented=2200, Vanilla=2300, Watermelon=2400","Tratamiento labial; variantes sujetas a disponibilidad.",1,0],
+["Rhode","Pocket Blush","Maquillaje",2450,7,"Sleepy Girl=2450, Piggy=2550, Toasted=2650","Rubor en crema en distintos tonos.",0,1],
+["Chanel","Rouge Coco Flash","Maquillaje",3100,5,"90 Jour=3100, 91 Boheme=3200, 82 Live=3300","Labial brillante.",0,0],
+["Dior","Dior Addict Lip Glow","Maquillaje",2900,7,"001 Pink=2900, 004 Coral=3000, 012 Rosewood=3100","Bálsamo labial con color.",1,0],
+["Fenty Beauty","Gloss Bomb Universal Lip Luminizer","Maquillaje",2200,8,"Fenty Glow=2200, Fu$$y=2300, Hot Chocolit=2400","Brillo labial.",0,0],
+["NARS","Radiant Creamy Concealer","Maquillaje",2550,6,"Custard=2550, Vanilla=2650, Ginger=2750","Corrector en diferentes tonos.",0,0],
+["Charlotte Tilbury","Airbrush Flawless Finish Powder","Maquillaje",3400,4,"Fair=3400, Medium=3500, Tan=3600","Polvo compacto.",1,0],
+["Maybelline","Fit Me Matte + Poreless Foundation","Maquillaje",850,15,"110=850, 120=900, 220=950, 332=1000","Base en diferentes tonos.",0,1],
+["Huda Beauty","Easy Bake Loose Baking & Setting Powder","Maquillaje",2850,5,"Pound Cake=2850, Banana Bread=2950, Cherry Blossom=3050","Polvo suelto fijador.",1,0],
+["NYX","Butter Gloss","Maquillaje",650,18,"Crème Brulee=650, Angel Food Cake=700, Tiramisu=750","Brillo labial en varios tonos.",0,0],
+["Chanel","Coco Mademoiselle Eau de Parfum 50 ml","Perfumes mujer",9500,4,"50 ml=9500, 100 ml=13500","Fragancia femenina. Precio orientativo.",1,0],
+["Dior","Miss Dior Eau de Parfum 50 ml","Perfumes mujer",8500,5,"30 ml=6500, 50 ml=8500, 100 ml=11500","Fragancia floral. Precio orientativo.",1,0],
+["Yves Saint Laurent","Libre Eau de Parfum 90 ml","Perfumes mujer",8900,4,"30 ml=6200, 50 ml=7800, 90 ml=8900","Fragancia floral y aromática.",0,0],
+["Lancôme","La Vie Est Belle EDP 75 ml","Perfumes mujer",7200,4,"30 ml=5200, 50 ml=6500, 75 ml=7200","Fragancia dulce y floral.",0,0],
+["Carolina Herrera","Good Girl EDP 80 ml","Perfumes mujer",7800,5,"30 ml=5500, 50 ml=6900, 80 ml=7800","Fragancia femenina; presentación según disponibilidad.",1,0],
+["Valentino","Donna Born in Roma EDP 50 ml","Perfumes mujer",7900,3,"30 ml=5800, 50 ml=7900, 100 ml=10500","Fragancia floral ambarada.",0,0],
+["Lattafa","Yara EDP 100 ml","Perfumes mujer",2200,10,"100 ml","Perfume árabe; presentación de muestra.",0,1],
+["Kayali","Vanilla 28 EDP","Perfumes mujer",7500,2,"10 ml=2200, 50 ml=7500, 100 ml=11500","Fragancia avainillada; verificar presentación.",0,0],
+["Chanel","Bleu de Chanel EDP 100 ml","Perfumes hombre",11500,4,"50 ml=9500, 100 ml=11500, 150 ml=14500","Fragancia masculina. Precio orientativo.",1,0],
+["Dior","Sauvage Eau de Parfum 100 ml","Perfumes hombre",9800,5,"60 ml=7800, 100 ml=9800, 200 ml=13500","Fragancia aromática.",1,0],
+["Jean Paul Gaultier","Le Male Le Parfum 125 ml","Perfumes hombre",7900,4,"75 ml=6500, 125 ml=7900, 200 ml=10500","Fragancia amaderada y aromática.",1,0],
+["Afnan","9 PM EDP 100 ml","Perfumes hombre",2600,12,"100 ml","Perfume dulce y especiado.",1,0],
+["Afnan","Supremacy Not Only Intense","Perfumes hombre",3200,7,"100 ml","Fragancia aromática intensa.",0,0],
+["Odyssey","Odyssey Homme EDP","Perfumes hombre",2300,9,"100 ml","Confirma la versión exacta.",0,1],
+["Valentino","Uomo Born in Roma EDT 100 ml","Perfumes hombre",8500,3,"50 ml=6500, 100 ml=8500","Fragancia masculina.",0,0],
+["Xerjoff","Naxos EDP 100 ml","Perfumes hombre",19500,2,"100 ml","Perfumería de nicho; precio orientativo.",1,0],
+["Creed","Aventus EDP 100 ml","Perfumes hombre",29500,1,"50 ml=19500, 100 ml=29500","Perfume de lujo; precio orientativo.",0,0],
+["Armaf","Club de Nuit Intense Man","Perfumes hombre",2900,10,"105 ml=2900, 150 ml=3900","Fragancia masculina.",0,1],
+["Lattafa","Asad EDP 100 ml","Perfumes hombre",1900,11,"100 ml","Fragancia especiada.",0,0],
+["Yves Saint Laurent","Y Eau de Parfum 100 ml","Perfumes hombre",8200,4,"60 ml=6500, 100 ml=8200","Fragancia aromática.",0,0],
+["Casio","F-91W Digital","Relojes",1600,10,"Negro","Reloj digital clásico.",1,0],
+["Casio G-Shock","GA-2100 CasiOak","Relojes",6500,6,"Negro=6500, Gris=6900, Azul=7300","Colores sujetos a stock.",1,0],
+["Invicta","Pro Diver Automatic","Relojes",7800,4,"Negro=7800, Azul=8300, Dorado=9500","Estilo buceo; modelo según disponibilidad.",0,0],
+["Seiko","5 Sports Automatic","Relojes",18500,3,"Negro=18500, Azul=19500, Verde=20500","Reloj automático.",1,0],
+["Citizen","Eco-Drive","Relojes",17000,3,"Acero=17000, Negro=18000, Azul=18500","Tecnología Eco-Drive; referencia variable.",0,0],
+["Tissot","PRX Quartz 40 mm","Relojes",28500,2,"Acero=28500, Azul=29500, Negro=30500","Reloj suizo; modelo de referencia.",1,0],
+["Rolex","Submariner (referencia por confirmar)","Relojes",950000,0,"Negro=950000, Verde=1150000","Precio de reventa; stock de muestra en cero. Verificar autenticidad.",1,0],
+["Audemars Piguet","Royal Oak (referencia por confirmar)","Relojes",4200000,0,"Acero=4200000, Oro (según referencia)=6800000","Precio orientativo de reventa; stock en cero. Verificar autenticidad.",0,0],
+["Omega","Seamaster Diver 300M","Relojes",390000,1,"Negro=390000, Azul=410000","Precio estimado y sujeto a referencia.",0,0]
+];
+const DEFAULTS=()=>R.map((p,i)=>({id:"p"+(i+1),brand:p[0],name:p[1],category:p[2],price:p[3],stock:p[4],variants:p[5],description:p[6],image:"",featured:!!p[7],sale:!!p[8]}));
+const K={p:"luxe_rd_products_v2",c:"luxe_rd_cart_v2",o:"luxe_rd_orders_v2",s:"luxe_rd_settings_v2"};
+function load(k,f){try{const x=localStorage.getItem(k);return x?JSON.parse(x):f}catch{return f}}
+let products=load(K.p,null)||DEFAULTS(), cart=load(K.c,[]), orders=load(K.o,[]), settings=load(K.s,{whatsapp:""});
+const DEF=DEFAULTS();products.forEach(p=>{const d=DEF.find(x=>x.id===p.id),st=t=>(t||"").split(",").map(v=>v.split("=")[0].trim()).join(",");if(d&&d.variants.includes("=")&&!(p.variants||"").includes("=")&&st(d.variants)===st(p.variants))p.variants=d.variants});
+function vlist(p){return(p.variants||"").split(",").map(t=>t.trim()).filter(Boolean).map(t=>{const i=t.lastIndexOf("=");if(i>0){const n=Number(t.slice(i+1).replace(/[^\d.]/g,""));return{label:t.slice(0,i).trim(),price:n>0?n:p.price}}return{label:t,price:p.price}})}
+function vprice(p,l){const v=vlist(p).find(x=>x.label===l);return v?v.price:p.price}
+function minPrice(p){const l=vlist(p);return l.length?Math.min(...l.map(x=>x.price)):p.price}
+function multi(p){return new Set(vlist(p).map(x=>x.price)).size>1}
+function updPrice(id){const p=products.find(x=>x.id===id),e=$("v-"+id);$("pr-"+id).textContent=money(vprice(p,e.value))}
+let category="Todo", authed=false, curImg="";
+const $=id=>document.getElementById(id);
+function persist(){try{localStorage.setItem(K.p,JSON.stringify(products));localStorage.setItem(K.c,JSON.stringify(cart));localStorage.setItem(K.o,JSON.stringify(orders));localStorage.setItem(K.s,JSON.stringify(settings));return true}catch(e){toast("No se pudo guardar: almacenamiento lleno. Usa fotos más pequeñas o URLs.");return false}}
+const money=n=>new Intl.NumberFormat("es-DO",{style:"currency",currency:"DOP",maximumFractionDigits:0}).format(Number(n)||0);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2800)}
+
+/* Navegación */
+function showStore(){$("adminSection").style.display="none";$("catalog").style.display="block"}
+function goHome(){showStore();$("featured").style.display="block";category="Todo";syncTabs();renderProducts();$("hero").scrollIntoView({behavior:"smooth"})}
+function browse(w){showStore();$("featured").style.display="none";category=["Mujeres","Hombres","Ofertas"].includes(w)?w:"Todo";syncTabs();renderProducts();$("catalog").scrollIntoView({behavior:"smooth"})}
+function setCategory(c){category=c;syncTabs();renderProducts()}
+function syncTabs(){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.cat===category))}
+function catMatch(p){if(category==="Todo")return true;if(category==="Mujeres")return["Maquillaje","Perfumes mujer"].includes(p.category);if(category==="Hombres")return["Perfumes hombre","Relojes"].includes(p.category);if(category==="Ofertas")return p.sale;return p.category===category}
+
+/* Foto o recuadro de marca */
+function visual(p){return p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=ph><b>${esc(p.brand)}</b><small>Foto no disponible</small></div>'">`:`<div class="ph"><b>${esc(p.brand)}</b><small>${esc(p.name)}</small></div>`}
+
+function renderProducts(){
+  const bf=$("brandFilter"),old=bf.value,brands=[...new Set(products.map(p=>p.brand))].sort();
+  bf.innerHTML='<option value="">Todas las marcas</option>'+brands.map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join("");if(brands.includes(old))bf.value=old;
+  const q=$("search").value.trim().toLowerCase(),brand=bf.value,sort=$("priceSort").value,av=$("availFilter").value;
+  let list=products.filter(p=>catMatch(p)&&(!q||(p.name+" "+p.brand+" "+p.description).toLowerCase().includes(q))&&(!brand||p.brand===brand)&&(!av||(av==="a"?p.stock>0:p.stock<=0)));
+  if(sort==="asc")list.sort((a,b)=>minPrice(a)-minPrice(b));if(sort==="desc")list.sort((a,b)=>minPrice(b)-minPrice(a));
+  $("catTitle").textContent={Todo:"Productos destacados",Mujeres:"Colección para mujeres",Hombres:"Colección para hombres",Ofertas:"Ofertas especiales"}[category]||category;
+  $("resCount").textContent=list.length+" productos";
+  $("productGrid").innerHTML=list.length?list.map(p=>`<article class="product"><div class="pv"><span class="tag">${esc(p.category)}</span>${visual(p)}</div><div class="pb">
+    <div class="pbrand">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><div class="pd">${esc(p.description)}</div>
+    <div class="price"><span id="pr-${p.id}">${money(vlist(p).length?vlist(p)[0].price:p.price)}</span> ${p.sale?'<span style="font-size:10px;color:#a63232">OFERTA</span>':""}</div>
+    <div class="stock ${p.stock<=0?"out":p.stock<4?"low":""}">${p.stock<=0?"Agotado":p.stock<4?"Últimas "+p.stock+" unidades":"Disponible · "+p.stock+" unidades"}</div>
+    ${vlist(p).length?`<select id="v-${p.id}" onchange="updPrice('${p.id}')">${vlist(p).map(v=>`<option value="${esc(v.label)}">${esc(v.label)}</option>`).join("")}</select>`:""}
+    <button class="btn ${p.stock<=0?"outline":""}" ${p.stock<=0?"disabled":""} onclick="addToCart('${p.id}')">${p.stock<=0?"Agotado":"Añadir al carrito"}</button></div></article>`).join(""):'<div class="empty">No encontramos productos con esos filtros.</div>';
+}
+
+/* Carrito */
+function addToCart(id){const p=products.find(x=>x.id===id);if(!p||p.stock<1)return toast("Producto agotado.");
+  const ve=$("v-"+id),variant=ve?ve.value:"Estándar",f=cart.find(x=>x.id===id&&x.variant===variant);
+  const inCart=cart.filter(x=>x.id===id).reduce((n,x)=>n+x.qty,0);if(inCart>=p.stock)return toast("No hay más unidades disponibles.");
+  f?f.qty++:cart.push({id,variant,qty:1});persist();updateCount();toast("Producto añadido al carrito.")}
+function updateCount(){$("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0)}
+function openCart(){renderCart();$("cartOverlay").classList.add("show")}
+function closeCart(){$("cartOverlay").classList.remove("show")}
+function cartTotal(){return cart.reduce((s,x)=>{const p=products.find(y=>y.id===x.id);return s+(p?vprice(p,x.variant)*x.qty:0)},0)}
+function renderCart(){
+  cart=cart.filter(x=>products.some(p=>p.id===x.id));
+  $("cartItems").innerHTML=cart.length?cart.map((x,i)=>{const p=products.find(y=>y.id===x.id);return`<div class="ci"><div><strong>${esc(p.brand)} · ${esc(p.name)}</strong><small>${esc(x.variant)} · ${money(vprice(p,x.variant))}</small><div class="qty"><button onclick="chg(${i},-1)">−</button><span>${x.qty}</span><button onclick="chg(${i},1)">+</button><button onclick="rm(${i})" style="margin-left:8px">Quitar</button></div></div><strong>${money(vprice(p,x.variant)*x.qty)}</strong></div>`}).join(""):'<p class="muted">Tu carrito está vacío.</p>';
+  $("cartTotal").textContent=money(cartTotal());updateCount()}
+function chg(i,d){const x=cart[i],p=products.find(y=>y.id===x.id);const others=cart.filter((y,j)=>y.id===x.id&&j!==i).reduce((n,y)=>n+y.qty,0);
+  if(d>0&&x.qty+others>=p.stock)return toast("No hay más unidades disponibles.");x.qty+=d;if(x.qty<1)cart.splice(i,1);persist();renderCart()}
+function rm(i){cart.splice(i,1);persist();renderCart()}
+function checkout(e){e.preventDefault();if(!cart.length)return toast("Tu carrito está vacío.");
+  for(const x of cart){const p=products.find(y=>y.id===x.id);const t=cart.filter(y=>y.id===x.id).reduce((n,y)=>n+y.qty,0);if(!p||t>p.stock)return toast("Stock insuficiente para "+(p?p.name:"un producto")+".")}
+  const items=cart.map(x=>{const p=products.find(y=>y.id===x.id);return{id:p.id,name:p.brand+" "+p.name,variant:x.variant,qty:x.qty,price:vprice(p,x.variant)}});
+  const o={id:"LX"+Date.now().toString().slice(-7),date:new Date().toLocaleString("es-DO"),name:$("cName").value.trim(),phone:$("cPhone").value.trim(),city:$("cCity").value.trim(),address:$("cAddr").value.trim(),payment:$("cPay").value,notes:$("cNotes").value.trim(),items,total:cartTotal(),status:"Nuevo"};
+  items.forEach(it=>{const p=products.find(y=>y.id===it.id);p.stock-=it.qty});
+  orders.unshift(o);cart=[];if(!persist())return;
+  const msg=`*Nuevo pedido ${o.id}*\n`+items.map(i=>`• ${i.qty}× ${i.name} (${i.variant}) – ${money(i.price*i.qty)}`).join("\n")+`\n\n*Total:* ${money(o.total)}\n*Cliente:* ${o.name}\n*Tel:* ${o.phone}\n*Entrega:* ${o.city}, ${o.address}\n*Pago:* ${o.payment}`+(o.notes?`\n*Notas:* ${o.notes}`:"");
+  $("coForm").reset();renderCart();renderProducts();closeCart();
+  const n=(settings.whatsapp||"").replace(/\D/g,"");
+  if(n){window.open("https://wa.me/"+n+"?text="+encodeURIComponent(msg),"_blank");toast("Pedido registrado. Abriendo WhatsApp…")}else toast("Pedido "+o.id+" registrado. Configura el WhatsApp en Ajustes para enviarlo.")}
+
+/* Administrador */
+function openAdmin(){$("catalog").style.display="none";$("featured").style.display="none";$("adminSection").style.display="block";updateAdminView();$("adminSection").scrollIntoView({behavior:"smooth"})}
+function updateAdminView(){$("adminLogin").classList.toggle("hidden",authed);$("adminDash").classList.toggle("hidden",!authed);if(authed){adminTab("inventory",document.querySelector(".anav button"));$("waNumber").value=settings.whatsapp||""}}
+function adminLogin(){if($("adminPassword").value==="admin123"){authed=true;$("adminPassword").value="";updateAdminView()}else toast("Contraseña incorrecta.")}
+function adminLogout(){authed=false;goHome()}
+function adminTab(t,btn){["inventory","add","orders","settings"].forEach(x=>$("a-"+x).classList.toggle("hidden",x!==t));document.querySelectorAll(".anav button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");
+  if(t==="inventory")renderAdminInventory();if(t==="orders")renderOrders()}
+function renderAdminInventory(){
+  const q=$("aSearch").value.toLowerCase(),c=$("aCat").value;
+  const val=products.reduce((s,p)=>s+minPrice(p)*p.stock,0);
+  $("stats").innerHTML=`<div class="stat"><small>Productos</small><strong>${products.length}</strong></div><div class="stat"><small>Agotados</small><strong>${products.filter(p=>p.stock<=0).length}</strong></div><div class="stat"><small>Valor del inventario</small><strong>${money(val)}</strong></div>`;
+  $("invRows").innerHTML=products.filter(p=>(!c||p.category===c)&&(!q||(p.name+" "+p.brand).toLowerCase().includes(q))).map(p=>`<tr><td>${p.image?`<img class="thumb" src="${esc(p.image)}" alt="">`:'<span class="thumb" style="display:inline-block"></span>'}</td><td><strong>${esc(p.brand)}</strong><br>${esc(p.name)}</td><td>${esc(p.category)}</td><td>${multi(p)?"desde ":""}${money(minPrice(p))}</td>
+   <td><button class="btn outline small" onclick="adjStock('${p.id}',-1)">−</button> <strong>${p.stock}</strong> <button class="btn outline small" onclick="adjStock('${p.id}',1)">+</button></td>
+   <td><button class="btn small dark" onclick="editProduct('${p.id}')">Editar</button> <button class="btn small danger" onclick="delProduct('${p.id}')">Eliminar</button></td></tr>`).join("")}
+function adjStock(id,d){const p=products.find(x=>x.id===id);p.stock=Math.max(0,p.stock+d);persist();renderAdminInventory();renderProducts()}
+function delProduct(id){if(!confirm("¿Eliminar este producto?"))return;products=products.filter(p=>p.id!==id);cart=cart.filter(x=>x.id!==id);persist();renderAdminInventory();renderProducts();updateCount()}
+function setImg(v){curImg=v;$("prev").innerHTML=v?`<img src="${esc(v)}" alt="">`:"Sin foto";if(!v){$("pFile").value="";if(document.activeElement!==$("pImgUrl"))$("pImgUrl").value=""}}
+function onFile(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{const m=600,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);$("pImgUrl").value="";setImg(c.toDataURL("image/jpeg",.78))};im.onerror=()=>toast("No se pudo leer la imagen.");im.src=r.result};r.readAsDataURL(f)}
+function newProduct(btn){$("pForm").reset();$("editId").value="";$("formTitle").textContent="Añadir producto";setImg("");adminTab("add",btn)}
+function editProduct(id){const p=products.find(x=>x.id===id);adminTab("add",document.querySelectorAll(".anav button")[1]);$("formTitle").textContent="Editar producto";$("editId").value=id;
+  $("pName").value=p.name;$("pBrand").value=p.brand;$("pCat").value=p.category;$("pPrice").value=p.price;$("pStock").value=p.stock;$("pVariants").value=p.variants||"";$("pDesc").value=p.description||"";$("pFeat").value=p.featured?"yes":"no";$("pSale").value=p.sale?"yes":"no";
+  $("pImgUrl").value=p.image&&!p.image.startsWith("data:")?p.image:"";setImg(p.image||"")}
+function saveProduct(e){e.preventDefault();const id=$("editId").value;
+  const d={name:$("pName").value.trim(),brand:$("pBrand").value.trim(),category:$("pCat").value,price:Number($("pPrice").value),stock:Math.floor(Number($("pStock").value)),variants:$("pVariants").value.trim(),description:$("pDesc").value.trim(),image:curImg,featured:$("pFeat").value==="yes",sale:$("pSale").value==="yes"};
+  const backup=JSON.stringify(products);
+  if(id)Object.assign(products.find(p=>p.id===id),d);else products.push({id:"p"+Date.now(),...d});
+  if(!persist()){products=JSON.parse(backup);return}
+  toast("Producto guardado.");renderProducts();adminTab("inventory",document.querySelector(".anav button"))}
+function renderOrders(){$("orderRows").innerHTML=orders.length?orders.map(o=>`<tr><td><strong>${esc(o.id)}</strong><br><small>${esc(o.date)}</small></td><td>${esc(o.name)}<br><small>${esc(o.phone)} · ${esc(o.city)}</small></td><td>${o.items.map(i=>`${i.qty}× ${esc(i.name)} (${esc(i.variant)})`).join("<br>")}</td><td>${money(o.total)}</td><td>${esc(o.status)}</td>
+  <td><select onchange="setStatus('${o.id}',this.value)">${["Nuevo","Confirmado","Entregado","Cancelado"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join(""):'<tr><td colspan="6" class="muted">Aún no hay pedidos.</td></tr>'}
+function setStatus(id,s){const o=orders.find(x=>x.id===id);if(o.status!=="Cancelado"&&s==="Cancelado")o.items.forEach(i=>{const p=products.find(y=>y.id===i.id);if(p)p.stock+=i.qty});
+  if(o.status==="Cancelado"&&s!=="Cancelado")o.items.forEach(i=>{const p=products.find(y=>y.id===i.id);if(p)p.stock=Math.max(0,p.stock-i.qty)});o.status=s;persist();renderOrders();renderProducts()}
+function saveSettings(){settings.whatsapp=$("waNumber").value.replace(/\D/g,"");persist();toast("Ajustes guardados.")}
+function resetInventory(){if(!confirm("Esto borra tus cambios de productos, fotos y carrito. ¿Continuar?"))return;products=DEFAULTS();cart=[];persist();renderAdminInventory();renderProducts();updateCount();toast("Catálogo restaurado.")}
+
+renderProducts();updateCount();
+</script>
+</body>
+</html>
